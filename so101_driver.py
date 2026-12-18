@@ -32,3 +32,9 @@ def write_reg(s, servo_id, addr, data):
     r = s.read(6)
     if len(r) != 6 or r[4] != 0:
         raise IOError(f"servo {servo_id}: write failed, reply {r.hex(' ')}")
+
+def ping(s, servo_id):
+    s.reset_input_buffer()
+    s.write(packet(servo_id, 0x01))
+    r = s.read(6)
+    return len(r) == 6 and r[2] == servo_id and r[4] == 0
