@@ -1,4 +1,4 @@
-import json
+import yaml
 import time
 import serial
 from so101_driver import *
@@ -39,5 +39,5 @@ for i in IDS:
     cal[str(i)] = {"center": center, "lo": lo, "hi": hi}
     span = hi - lo
     print(i, center, lo, hi, span, round(span * 360 / 4096), "CHECK" if span > 4000 else "")
-json.dump(cal, open("calibration.json", "w"), indent=2)
+yaml.safe_dump(cal, open("calibration.yaml", "w"), sort_keys=False)
 print("saved calibration.json")

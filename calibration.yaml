@@ -1,0 +1,36 @@
+# SO-101 follower calibration. Offsets are ticks from each joint center.
+# lo/hi: our swept limits. hw_lo/hw_hi: the servo's own saved limits, where present.
+'1':
+  center: 2080
+  lo: -1297
+  hi: 1297
+  hw_lo: -1199
+  hw_hi: 1283
+'2':
+  center: 2069
+  lo: -1086
+  hi: 1086
+  hw_lo: -1231
+  hw_hi: 1082
+'3':
+  center: 2083
+  lo: -1091
+  hi: 1092
+  hw_lo: -1099
+  hw_hi: 1092
+'4':
+  center: 1991
+  lo: -1170
+  hi: 1171
+  hw_lo: -1167
+  hw_hi: 1166
+'5':
+  center: 3072
+  lo: -1898
+  hi: 1898
+'6':
+  center: 2205
+  lo: -725
+  hi: 725
+  hw_lo: -726
+  hw_hi: 366

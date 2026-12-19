@@ -1,9 +1,9 @@
-import json
+import yaml
 import serial
 from so101_driver import *
 from safety import offset_of
 
-cal = json.load(open("calibration.json"))
+cal = yaml.safe_load(open("calibration.yaml"))
 with serial.Serial(PORT, BAUD, timeout=0.1) as s:
     for i in range(1, 7):
         d = read_reg(s, i, 0x09, 4)
@@ -16,4 +16,4 @@ with serial.Serial(PORT, BAUD, timeout=0.1) as s:
             c["hw_lo"] = offset_of(mn, c["center"])
             c["hw_hi"] = offset_of(mx, c["center"])
         print(i, "ours", c["lo"], c["hi"], "servo", c.get("hw_lo"), c.get("hw_hi"))
-json.dump(cal, open("calibration.json", "w"), indent=2)
+yaml.safe_dump(cal, open("calibration.yaml", "w"), sort_keys=False)

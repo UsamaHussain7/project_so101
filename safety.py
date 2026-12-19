@@ -1,10 +1,10 @@
-import json
+import yaml
 
 MARGIN = 50   # ticks kept inside the measured limits (about 4.4 degrees)
 
-def load_calibration(path="calibration.json"):
+def load_calibration(path="calibration.yaml"):
     with open(path) as f:
-        return {int(k): v for k, v in json.load(f).items()}
+        return {int(k): v for k, v in yaml.safe_load(f).items()}
 
 def offset_of(raw, center):
     # signed distance from the center, safe across the 4095/0 wrap
