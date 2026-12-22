@@ -13,3 +13,12 @@ Layer 0 (driver v0): ping, read position/load/voltage/temperature, torque, move 
 5. Torque off in `finally`, plus `estop.py` (torque off on all servos with read-back)
 
 Known gaps: code can bypass `move_safe` by calling `write_reg`; the e-stop depends on the USB link (the power switch is the real stop); no load or temperature cutoff; no watchdog.
+
+## FK validation (Layer 2)
+Own FK from the official URDF offsets, compared with the real arm at three poses (ruler, about +/-1 cm). Calibrated joint centers act as the URDF zero.
+
+| Pose | Tests | FK predicted | Ruler |
+|---|---|---|---|
+| 1 | elbow, wrist flex | 25.5 cm above shoulder lift axis, 3.9 cm out | 25 cm, 3 cm |
+| 2 | shoulder lift | 10.5 cm below, 21.8 cm out | 10 cm below, 22 cm |
+| 3 | base pan direction | 14.7 cm to the right | about 15 cm, right |
